@@ -183,7 +183,7 @@ export function CommandPalette() {
       onClick={() => setOpen(false)}
     >
       <div
-        className="pro-card w-full max-w-xl overflow-hidden rounded-2xl shadow-2xl"
+        className="spatial-window w-full max-w-xl overflow-hidden rounded-3xl shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div

@@ -1,27 +1,29 @@
+import { ConstellationCanvas } from "@/components/ConstellationCanvas";
 import { CommandPalette } from "@/components/CommandPalette";
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { ProjectsSection } from "@/components/ProjectsSection";
+import { StatusHeader } from "@/components/StatusHeader";
+import { SpatialDock } from "@/components/SpatialDock";
+import { HeroStudio } from "@/components/HeroStudio";
+import { InteractiveProjectDeck } from "@/components/InteractiveProjectDeck";
 import { InteractiveGanttDemo } from "@/components/InteractiveGanttDemo";
-import { ExperienceSection } from "@/components/ExperienceSection";
-import { SkillsSection } from "@/components/SkillsSection";
-import { ContactSection } from "@/components/ContactSection";
+import { InteractiveSkillGraph } from "@/components/InteractiveSkillGraph";
+import { CareerAndCardSection } from "@/components/CareerAndCardSection";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col">
+      <ConstellationCanvas />
       <CommandPalette />
-      <Navbar />
+      <StatusHeader />
       <main className="flex-1">
-        <Hero />
-        <ProjectsSection />
+        <HeroStudio />
+        <InteractiveProjectDeck />
         <InteractiveGanttDemo />
-        <ExperienceSection />
-        <SkillsSection />
-        <ContactSection />
+        <InteractiveSkillGraph />
+        <CareerAndCardSection />
       </main>
       <Footer />
+      <SpatialDock />
     </div>
   );
 }

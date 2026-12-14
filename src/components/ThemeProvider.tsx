@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
-type Theme = "light" | "dark";
+type Theme = "dark" | "light";
 
 interface ThemeContextValue {
   theme: Theme;
@@ -16,28 +16,28 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "light",
+  theme: "dark",
   toggleTheme: () => {},
 });
 
-const THEME_EVENT = "dheeraj-pro-theme";
+const THEME_EVENT = "dheeraj-spatial-theme";
 
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);
   window.addEventListener(THEME_EVENT, callback);
   return () => {
     window.removeEventListener("storage", callback);
-    window.removeEventListener("THEME_EVENT", callback);
+    window.removeEventListener(THEME_EVENT, callback);
   };
 }
 
 function getSnapshot(): Theme {
-  const stored = window.localStorage.getItem("dheeraj-pro-theme");
-  return stored === "dark" ? "dark" : "light";
+  const stored = window.localStorage.getItem("dheeraj-spatial-theme");
+  return stored === "light" ? "light" : "dark";
 }
 
 function getServerSnapshot(): Theme {
-  return "light";
+  return "dark";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -48,8 +48,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   const toggleTheme = () => {
-    const next: Theme = theme === "light" ? "dark" : "light";
-    window.localStorage.setItem("dheeraj-pro-theme", next);
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    window.localStorage.setItem("dheeraj-spatial-theme", next);
     document.documentElement.setAttribute("data-theme", next);
     window.dispatchEvent(new Event(THEME_EVENT));
   };

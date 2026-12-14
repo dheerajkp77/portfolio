@@ -4,7 +4,7 @@ import { PROFILE } from "@/data/portfolio";
 export function Footer() {
   return (
     <footer
-      className="border-t py-8 no-print"
+      className="border-t py-8 pb-24 no-print"
       style={{
         borderColor: "var(--border)",
         backgroundColor: "var(--bg)",

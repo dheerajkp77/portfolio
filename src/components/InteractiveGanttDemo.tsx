@@ -282,7 +282,7 @@ export function InteractiveGanttDemo() {
           </div>
         </div>
 
-        <div className="pro-card mt-8 overflow-hidden rounded-2xl">
+        <div className="spatial-window mt-8 overflow-hidden rounded-3xl">
           <div
             className="flex flex-wrap items-center justify-between gap-4 border-b px-5 py-3.5 text-xs"
             style={{
